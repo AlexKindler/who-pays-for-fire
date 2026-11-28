@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Icon render for Who Pays for Fire?</title>
+<!-- Shows favicon.svg edge to edge so scripts/build-images.sh can turn it into PNG icons.
+     Add ?square to the address for a full square background, which phones round off themselves. -->
+<style>
+html, body { margin: 0; height: 100%; background: transparent; }
+body.square { background: #16202e; }
+img { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<img src="../favicon.svg" alt="">
+<script>
+if (location.search === '?square') document.body.className = 'square';
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Page not found · Who Pays for Fire?</title>
+<link rel="icon" href="/who-pays-for-fire/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/who-pays-for-fire/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..115,800..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* The same filing desk as the game: a reply sheet from the state, with its rubber stamp. */
+:root {
+  --paper: #eef1f4; --sheet: #f9fafb; --ink: #16202e; --ink-soft: #4b5869; --rule: #c9d1da; --bad: #b42318; --water: #2a78d6;
+  --display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #10161f; --sheet: #18212d; --ink: #e8edf3; --ink-soft: #a3b0c0; --rule: #334154; --bad: #ff8a7a; --water: #5b9eea; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { height: 100%; }
+body { margin: 0; min-height: 100%; display: grid; place-items: center; padding: 24px 16px; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--body); }
+main { width: min(100%, 560px); }
+.reply { position: relative; display: grid; gap: 12px; background: var(--sheet); border: 1px solid var(--rule); border-top: 4px solid var(--ink); padding: 22px 24px 26px; }
+.reply-h { margin: 0; font: 500 12px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); padding-right: 150px; min-height: 30px; }
+.stamp { position: absolute; top: 16px; right: 18px; font: 900 15px/1 var(--display); font-stretch: 112%; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 10px 6px; border: 3px double currentColor; border-radius: 4px; transform: rotate(-5deg); color: var(--bad); background: var(--sheet); }
+h1 { margin: 0; font: 800 clamp(30px, 7vw, 40px)/1.05 var(--display); font-stretch: 84%; text-wrap: balance; }
+p { margin: 0; max-width: 46ch; }
+.soft { color: var(--ink-soft); }
+.btn { justify-self: start; margin-top: 8px; display: inline-block; font-size: 16px; font-weight: 600; padding: 11px 18px; border-radius: 8px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; }
+.btn:hover { filter: brightness(1.12); }
+.btn:focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+@media (max-width: 420px) {
+  .reply-h { padding-right: 0; min-height: 0; }
+  .stamp { position: static; justify-self: start; transform: rotate(-3deg); }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="reply">
+    <p class="reply-h">Page request</p>
+    <div class="stamp">Not found</div>
+    <h1>This page is not on file.</h1>
+    <p>The address may be mistyped, or the page may have moved.</p>
+    <p class="soft">Who Pays for Fire? is one page. The game starts there.</p>
+    <a class="btn" href="/who-pays-for-fire/">Go to the game</a>
+  </div>
+</main>
+</body>
+</html>
