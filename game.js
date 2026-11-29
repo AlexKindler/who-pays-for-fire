@@ -1283,6 +1283,9 @@
 
   /* ---------- behind the game ---------- */
   $('#citedList').innerHTML = SOURCES.map((s, i) => `<li id="c${i + 1}">${s.mla}</li>`).join('');
+  /* the credit in the footer is plain text in the page; here it gains the number of its works-cited entry */
+  const credit = $('#credit');
+  if (credit) credit.insertAdjacentHTML('beforeend', c('claude'));
   $('#methodRows').innerHTML = joinRefs((CONTENT.METHOD || []).map(r => `<tr><td>${r[0]}</td><td>${cites(r[1])}</td><td>${cites(r[2])}</td></tr>`).join(''));
   labelCells($('#method'));
 

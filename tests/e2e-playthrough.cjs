@@ -160,6 +160,7 @@ async function run(browser, sc) {
     out.citedLinks = await page.locator('#citedList li a[href^="https://"]').count();
     if (out.cited !== out.citedLinks) note(out.cited + ' works cited but ' + out.citedLinks + ' links');
     out.methodRows = await page.locator('#methodRows tr').count();
+    if ((await page.locator('#credit sup.ref a').count()) !== 1) note('the footer credit has no source number');
     await look();
     if (sc.again && onRoad) {
       await page.click('[data-act="again"][data-v="cross"]');

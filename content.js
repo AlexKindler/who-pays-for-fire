@@ -66,7 +66,9 @@
     { key: 'prop103text', mla: `Rosenfield, Harvey. “Text of Proposition 103.” <i>Consumer Watchdog</i>, 1 Jan. 2008, updated 1 June 2023, ${link('consumerwatchdog.org/insurance/text-proposition-103/')}. ${SEEN}` },
     { key: 'milliman', mla: `Evans, David, et al. “Wildfire Catastrophe Models Could Spark the Changes California Needs.” <i>Milliman</i>, 28 Oct. 2019, ${link('www.milliman.com/en/insight/wildfire-catastrophe-models-could-spark-the-changes-california-needs')}. ${SEEN}` },
     { key: 'naic', mla: `“U.S. Homeowners Insurance Rate Regulation.” <i>National Association of Insurance Commissioners</i>, Casualty Actuarial and Statistical Task Force, 26 June 2026, ${link('content.naic.org/sites/default/files/call_materials/homeowners-rate-regulation-presentation-naic.pdf')}. ${SEEN}` },
-    { key: 'oh2022', mla: `Oh, Sangmin S., et al. “Pricing of Climate Risk Insurance: Regulation and Cross-Subsidies.” <i>Finance and Economics Discussion Series</i>, no. 2022-064, Board of Governors of the Federal Reserve System, Oct. 2022, ${link('www.federalreserve.gov/econres/feds/pricing-of-climate-risk-insurance-regulation-and-cross-subsidies.htm')}. ${SEEN}` }
+    { key: 'oh2022', mla: `Oh, Sangmin S., et al. “Pricing of Climate Risk Insurance: Regulation and Cross-Subsidies.” <i>Finance and Economics Discussion Series</i>, no. 2022-064, Board of Governors of the Federal Reserve System, Oct. 2022, ${link('www.federalreserve.gov/econres/feds/pricing-of-climate-risk-insurance-regulation-and-cross-subsidies.htm')}. ${SEEN}` },
+    /* The website itself was written with an AI model. This is MLA's form for that: what was asked for, the tool, its version, its maker, when, and where. */
+    { key: 'claude', mla: `“Website that models what an insurance company would do in the California regulatory environment” prompt. <i>Claude</i>, Fable 5.2 version, Anthropic, 24–28 Nov. 2026, ${link('claude.ai')}.` }
   ];
 
   /* The real rule behind each step. Short, plain, and every claim carries its source. */
