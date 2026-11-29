@@ -26,7 +26,7 @@
 
     cdi('cdicert', 'Certificate of Authority: California-Specific Instructions.', '', '0250-insurers/0300-insurers/0100-applications/certificate-of-authority/cert-of-authority-instructions/ca-specific-instruc.cfm'),
     cdi('cdireins', 'Commissioner Lara Issues Landmark Regulation to Expand Insurance Access for Californians amid Growing Climate Risks.', '30 Dec. 2024', '0400-news/0100-press-releases/2024/release065-2024.cfm'),
-    cdi('sf17', 'Commissioner Lara Adopts Judge’s Ruling on State Farm Emergency Rates.', '13 May 2025', '0400-news/0100-press-releases/2025/release038-2025.cfm'),
+    cdi('sf17', 'Commissioner Lara Adopts Judge’s Ruling on State Farm Emergency Rates, Balancing Consumer Protections and Financial Solvency.', '13 May 2025', '0400-news/0100-press-releases/2025/release038-2025.cfm'),
     cdi('cdisf2026', 'California Takes Legal Action against State Farm after Investigation Finds Widespread Mishandling of LA Wildfire Claims.', '4 May 2026', '0400-news/0100-press-releases/2026/release019-2026.cfm'),
     cdi('safer2022', 'Commissioner Lara Enforces Nation’s First Wildfire Safety Regulation to Help Drive Down Cost of Insurance.', '17 Oct. 2022', '0400-news/0100-press-releases/2022/release076-2022.cfm'),
     cdi('cdi2026', 'Commissioner Lara Defeats Attempt to Undermine California Insurance Market.', '1 July 2026', '0400-news/0100-press-releases/2026/release022-2026.cfm'),
@@ -34,10 +34,11 @@
     cdi('fairfaq', 'FAQ: Recoupment of FAIR Plan Assessment by Admitted Insurers.', '11 Sept. 2025', '0250-insurers/0800-rate-filings/0200-prior-approval-factors/upload/FAQ-Recoupment-of-FAIR-Plan-Assessment-by-Admitted-Insurers.pdf'),
     cdi('sisgroups', 'FAIR Plan Growth Slows below 2% as California’s Insurance Market Continues to Show Signs of Recovery.', '3 Aug. 2026', '0200-industry/0105-alert/upload/FAIR-Plan-growth-slows-below-2-as-Californias-insurance-market-continues-to-show-signs-of-recovery.pdf'),
     cdi('cdiguide', 'Residential Insurance Guide for Homeowners and Renters.', 'Jan. 2026', '01-consumers/105-type/95-guides/03-res/res-ins-guide.cfm'),
-    cdi('tracker', 'Wildfire Claims Tracker.', '6 July 2026', '01-consumers/180-climate-change/Wildfire-Claims-Tracker.cfm'),
+    cdi('tracker', 'LA County Wildfire Claims Tracker.', '6 July 2026', '01-consumers/180-climate-change/Wildfire-Claims-Tracker.cfm'),
 
     ij('assess', 'Jergler, Don.', 'California Approves FAIR Plan Request to Assess Insurers $1B for Wildfire Claims.', '11 Feb. 2025', 'west/2025/02/11/811676.htm'),
-    ij('kim', 'Jergler, Don.', 'Incoming California Commissioner Kim to Review Lara’s Insurance Reforms.', '16 Nov. 2026', 'west/2026/11/16/892633.htm'),
+    /* MLA starts a second work by the same author with three hyphens. The sort key keeps it filed under the author's name. */
+    Object.assign(ij('kim', '---.', 'Incoming California Commissioner Kim to Review Lara’s Insurance Reforms.', '16 Nov. 2026', 'west/2026/11/16/892633.htm'), { sort: 'jergler, don. “incoming california commissioner kim to review' }),
     ij('moratorium', '', 'California Orders Insurance Nonrenewal Moratorium for 50,000 Following Dove Fire.', '13 Nov. 2026', 'west/2026/11/13/892491.htm'),
     ij('tokio', 'Lopez, Nadia.', 'California Sees Two More Property Insurers Withdraw from Market.', '18 Apr. 2024', 'west/2024/04/18/770680.htm'),
     ij('illinois', 'Amacher, Ezra.', 'Pritzker Signs Bills Giving Insurance Department Power to Overturn Rate Changes.', '7 Aug. 2026', 'midwest/2026/08/07/880751.htm'),
@@ -49,7 +50,7 @@
     blaze('palisades', 'Palisades Fire', '9 Apr. 2026', 'palisades-fire'),
     blaze('eaton', 'Eaton Fire', '6 Aug. 2026', 'eaton-fire'),
 
-    { key: 'ambest', mla: `AM Best. “AM Best Downgrades Credit Ratings of State Farm General Insurance Company.” <i>Business Wire</i>, 28 Mar. 2024, ${link('www.businesswire.com/news/home/20240328609308/en/AM-Best-Downgrades-Credit-Ratings-of-State-Farm-General-Insurance-Company')}. ${SEEN}` },
+    { key: 'ambest', sort: 'ambest am best downgrades', mla: `AM Best. “AM Best Downgrades Credit Ratings of State Farm General Insurance Company.” <i>Business Wire</i>, 28 Mar. 2024, ${link('www.businesswire.com/news/home/20240328609308/en/AM-Best-Downgrades-Credit-Ratings-of-State-Farm-General-Insurance-Company')}. ${SEEN}` },
     { key: 'sla2023', mla: `Brown, Cliston. Testimony of the Surplus Line Association of California before the Assembly Insurance Committee. California State Assembly, 8 Mar. 2023, ${link('ains.assembly.ca.gov/sites/ains.assembly.ca.gov/files/SLA%20of%20CA%20Testimony%20March%208%202023%20%28002%29.pdf')}. ${SEEN}` },
     { key: 'sltax', mla: `“Broker Taxes &amp; Fees.” <i>Surplus Line Association of California</i>, ${link('www.slacal.com/resources/broker-taxes-fees')}. ${SEEN}` },
     /* State Farm moved its newsroom to www.statefarm.com. The old address, newsroom.statefarm.com/update-on-california, no longer opens. */
@@ -197,8 +198,8 @@
     ['Deregulation and the side door', 'You charge your real cost plus a markup you choose, and each 10% of markup sends 5% of customers to rivals. Through the side door you lose every valley customer and pay no FAIR Plan bills.', 'Deregulation is a what-if. The surplus lines rules are real.[[ins1763]][[ins1765-1]] In the game the FAIR Plan bills stop at once. The real rule, which bills on the share held two years earlier, is left out.'],
     ['Cushion warning and emergency increase', 'The first time you start a year after 2025 with a cushion below $40 million, the game stops and offers a choice. This happens once in a game. On the stay, retreat and reform-deal roads one choice is an emergency increase of up to 17% on every policy. The state stops it at your real cost, and a request still waiting on a hearing shrinks by what was allowed. As a condition, your investors add $25 million to the cushion.', 'Modeled on State Farm General in 2025, when the state allowed 17% on home policies and required $400 million from the parent company.[[sf17]] The $40 million line, the stop at real cost and the $25 million are assumed.'],
     ['Investment income', 'The cushion earns 3% a year.', 'Assumed.'],
-    ['1,000 futures', 'Each road is replayed from your own 2025 with 1,000 different sets of fire seasons. Your road uses your plan, the others a typical plan, and none takes an emergency move.', 'A simulation of this model. It compares the roads and predicts nothing.'],
-    ['The three lights', 'Affordable is green when the forest-edge price is up 55% or less since 2021, yellow up to 90% and red above that, or when you no longer sell. Available is green when the FAIR Plan holds 300,000 homes or fewer, yellow up to 700,000 and red above that, or when your company fails. Solvent is green when the road goes broke in fewer than 8 of 100 futures, yellow below 25 and red from 25. It reads Rescued, and is never green, when your investors had to add money. The first two lights judge your own game, and the third judges the 1,000 futures.', 'Assumed.']
+    ['1,000 futures', 'Each road is replayed from your own 2025 with 1,000 sets of fire seasons drawn from the wheel. Your road uses your plan, the others a typical plan, and none takes an emergency move.', 'A simulation of this model. It compares the roads and predicts nothing.'],
+    ['The three lights', 'Affordable is green when the forest-edge price is up 55% or less since 2021, yellow up to 90% and red above that, or when you no longer sell. Available is green when the FAIR Plan holds 300,000 homes or fewer, yellow up to 700,000 and red above that, or when your company fails. Solvent is green when the road goes broke in fewer than 8 of 100 futures, yellow below 25 and red from 25. It reads Rescued, and is never green, when your investors had to add money. If you left California it is yellow and reads Only by leaving, and if the company failed it is red, whatever the futures say. The first two lights judge your own game, and the third judges the 1,000 futures.', 'Assumed.']
   ];
 
   window.WPF_CONTENT = { SOURCES, RULES, IDEAS, METHOD };

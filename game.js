@@ -289,8 +289,8 @@
       out += `<div class="field"><label for="rate">Ask to raise the forest-edge price by <output id="rateOut">${S.rate.toFixed(1)}%</output></label>` +
         `<input type="range" id="rate" min="0" max="30" step="0.1" value="${S.rate}" aria-valuetext="${S.rate.toFixed(1)}%" data-in="rate">` +
         '<div class="scale" aria-hidden="true"><span>7% line</span></div>' +
-        '<div class="seg">' + [[0, 'No increase'], [6.9, '6.9%'], [needV, 'What I need: ' + needV.toFixed(1) + '%']].map(([v, l]) =>
-          `<button type="button" data-act="preset" data-v="${v}" class="${Math.abs(S.rate - v) < 0.05 ? 'on' : ''}">${l}</button>`).join('') + '</div>' +
+        '<div class="seg" role="group" aria-label="Quick picks for your request">' + [[0, 'No increase'], [6.9, '6.9%'], [needV, 'What I need: ' + needV.toFixed(1) + '%']].map(([v, l]) =>
+          `<button type="button" data-act="preset" data-v="${v}" class="${Math.abs(S.rate - v) < 0.05 ? 'on' : ''}" aria-pressed="${Math.abs(S.rate - v) < 0.05}">${l}</button>`).join('') + '</div>' +
         `<p class="hint" id="rateHint">${rateHint()}</p></div>`;
       out += `<button type="button" class="btn go" data-act="file"${S.filed ? ' disabled' : ''}>${S.filed ? 'Filed' : 'File the request'}</button>`;
       if (S.filed) {
@@ -553,7 +553,7 @@
         const r = g.history[5 + i];
         if (!r) return `<div class="yr wait"><b>${P.startYear + 5 + i}</b></div>`;
         const cls = M.fireClass(r.fire.m);
-        return `<div class="yr ${cls}${ANIM === 'yr' && i === n - 1 ? ' pop' : ''}"><b>${r.year}</b><span>${FIRE_SHORT[cls]}</span><span class="res ${r.result < 0 ? 'neg' : 'pos'}">${r.result < 0 ? '−' : '+'}${money(Math.abs(r.result))}</span></div>`;
+        return `<div class="yr ${cls}${ANIM === 'yr' && i === n - 1 ? ' pop' : ''}"><b>${r.year}</b><span>${FIRE_SHORT[cls].replace('Catastrophic', 'Catas&shy;trophic')}</span><span class="res ${r.result < 0 ? 'neg' : 'pos'}">${r.result < 0 ? '−' : '+'}${money(Math.abs(r.result))}</span></div>`;
       }).join('') + '</div>';
       out += wheel();
       let year = '';   // what the last year did: its headline, its notes and its books
@@ -570,7 +570,7 @@
         const em = regulated ? emergencyRoom(g) : { low: 0, wui: 0 }, canAsk = Math.max(em.low, em.wui) >= 0.01;   // the state stops an emergency rise at your real cost
         out += `<div class="event${ANIM === 'yr' ? ' pop' : ''}" id="p-warn" role="group" aria-labelledby="warnH"><h3 id="warnH">Cushion warning</h3><p>Your cushion is down to ${words(g.surplus)}. One more bad year could finish the company. State examiners are watching, and the firms that grade insurers’ finances could lower your grade, as AM Best did to State Farm General in March 2024.${c('ambest')}</p>` +
           '<div class="choices cols">' +
-          (canAsk ? choice('warn', 'emerg', false, 'Ask for an emergency price increase', `Tell the state you are in distress and ask for ${pct(P.emergencyRate, 0)} right away, as State Farm General did in 2025. The state stops at your real cost, so expect about ${pct(em.wui, 0)} at the forest’s edge and ${em.low >= 0.005 ? pct(em.low, 0) : 'nothing'} in the valley. As a condition, your investors must add ${words(P.emergencyCapital)} to the cushion.`) : '') +
+          (canAsk ? choice('warn', 'emerg', false, 'Ask for an emergency price increase', `Tell the state you are in distress and ask for ${pct(P.emergencyRate, 0)} right away, the emergency increase the state allowed State Farm General in 2025. The state stops at your real cost, so expect about ${pct(em.wui, 0)} at the forest’s edge and ${em.low >= 0.005 ? pct(em.low, 0) : 'nothing'} in the valley. As a condition, your investors must add ${words(P.emergencyCapital)} to the cushion.`) : '') +
           choice('warn', 'leave', false, 'Leave California now', `${g.specialty ? 'Stop selling here' : 'File to withdraw'}. Your policies end one by one through ${g.year}, so half of that year’s fire risk is still yours.`) +
           choice('warn', 'stay', false, 'Gamble on another year', 'Change nothing and hope the wheel is kind.') + '</div>' +
           (regulated && !canAsk ? '<p class="hint">An emergency price increase is not on offer. Your prices already cover your real cost.</p>' : '') + '</div>';
@@ -586,7 +586,7 @@
           : g.exited ? note('fin', 'cool', `<p><b>The last policy has expired.</b> You are out of California with ${words(g.surplus)}.</p>`)
             : note('fin', 'ok', `<p><b>You made it to 2030</b> with a cushion of ${words(g.surplus)}.</p>`);
       }
-      out += nav(done, 'Next: the reckoning', '');
+      out += nav(done, 'Next: the reckoning', warnNow ? 'Answer the cushion warning to continue.' : 'Spin the wheel to continue.');
       return out;
     },
 
@@ -618,15 +618,15 @@
       out += '<div class="seg tabs" role="group" aria-label="Parts of the reckoning">' + TABS.map(([v, l]) => `<button type="button" data-act="tab" data-v="${v}" class="${tab === v ? 'on' : ''}" aria-pressed="${tab === v}">${l}</button>`).join('') + '</div>';
       const more = (v, l) => `<button type="button" class="btn ghost more" data-act="tab" data-v="${v}">${l}</button>`;
       if (tab === 'verdict') {
-        out += '<p class="sub">Three tests for any fix</p>' + lights(g, key, risk) +
-          `<p class="hint">The first two lights judge your own game.${risk != null && key !== 'broke' && key !== 'left' ? ' The third replays this road with 1,000 different sets of fire seasons. Each replay is one future.' : ''} The cut-offs are listed at the bottom of the page, under How the model works.</p>`;
+        out += '<h3 class="sub">Three tests for any fix</h3>' + lights(g, key, risk) +
+          `<p class="hint">The first two lights judge your own game.${risk != null && key !== 'broke' && key !== 'left' ? ' The third replays this road with 1,000 sets of fire seasons drawn from the wheel. Each replay is one future.' : ''} The cut-offs are listed at the bottom of the page, under How the model works.</p>`;
         const pc = proCon(g, key, risk, forced);
         out += `<div class="pcs"><div class="pc pro"><h3>Benefits</h3><ul>${pc.pros.map(t => `<li>${t}</li>`).join('')}</ul></div><div class="pc con"><h3>Consequences</h3><ul>${pc.cons.map(t => `<li>${t}</li>`).join('')}</ul></div></div>`;
         if (pc.real) out += note('real', 'cool', `<p><b>In real life.</b> ${pc.real}</p>`);
         out += more('paid', 'Next: who paid');
       } else if (tab === 'paid') {
         const reIn = g.history.reduce((a, h) => a + h.recovery, 0), reOut = g.history.reduce((a, h) => a + h.reinsCost, 0);
-        out += '<p class="sub">Your first customers</p>' + folk(g, key, lastYear);
+        out += '<h3 class="sub">Your first customers</h3>' + folk(g, key, lastYear);
         /* each row: who, dollars they paid (negative means they came out ahead), label if paid, label if ahead, bar colour */
         const hole = Math.max(0, -g.surplus), stake = P.surplus + g.tot.capital;   // what the investors put in, first and last
         const payers = [
@@ -638,9 +638,9 @@
           ['Your valley customers', g.tot.extraLow, 'paid in higher prices since 2021', 'saved on prices since 2021', 'f-water']
         ].filter(Boolean);
         const top = Math.max.apply(null, payers.map(x => x[1]).concat([1]));
-        out += `<p class="sub">Who paid${S.road ? ' on this road' : ''}, 2021 to ${lastYear}</p><div class="hbars payers">` +
+        out += `<h3 class="sub">Who paid${S.road ? ' on this road' : ''}, 2021 to ${lastYear}</h3><div class="hbars payers">` +
           payers.map(x => hbar(`${x[0]} <span class="soft">${x[1] >= 0 ? x[2] : x[3]}</span>`, words(Math.abs(x[1])), x[1] > 0 ? x[1] / top : 0, x[4])).join('') + '</div>';
-        out += '<p class="sub">Across the state, if every insurer made your choices</p><div class="stats">' +
+        out += '<h3 class="sub">Across the state, if every insurer made your choices</h3><div class="stats">' +
           `<div class="stat"><b>${dollars(fairCharge(g))}</b><span>FAIR Plan charges added to each policy over the years</span></div>` +
           `<div class="stat"><b>${homesShort(g.fair)}</b><span>Homes in the FAIR Plan (about ${homes(P.fairStart)} in 2021)</span></div>` +
           `<div class="stat"><b>${homesShort(g.bare)}</b><span>Homes that gave up insurance over the price</span></div></div>` +
@@ -649,7 +649,7 @@
       } else {
         if (sim) {
           const base = histGame(5);
-          out += '<p class="sub">Was it luck? All six roads, 1,000 futures each</p><div class="scroll"><table class="data stack"><thead><tr><th>Road</th><th>Company goes broke</th><th>Forest-edge price, 2030</th><th>Valley price, 2030</th><th>FAIR Plan homes, 2030</th><th>Homes that gave up insurance</th></tr></thead><tbody>' +
+          out += '<h3 class="sub">Was it luck? All six roads, 1,000 futures each</h3><div class="scroll"><table class="data stack"><thead><tr><th>Road</th><th>Company goes broke</th><th>Forest-edge price, 2030</th><th>Valley price, 2030</th><th>FAIR Plan homes, 2030</th><th>Homes that gave up insurance</th></tr></thead><tbody>' +
             sim.map(r => {
               const lock = locked(r.road, base) && r.road !== S.road, n100 = Math.round(r.risk * 100);
               return `<tr class="${r.road === S.road ? 'me' : ''}"><td>${ROAD[r.road].name}${r.road === S.road ? ' (yours)' : ''}${lock ? ' <span class="soft small">(locked for you)</span>' : ''}</td>` +
@@ -658,7 +658,7 @@
             }).join('') + '</tbody></table></div>' +
             '<p class="hint">Each road starts from your own 2025 and plays 1,000 sets of fire seasons with no emergency moves. Other roads use a typical plan. Prices and counts are the middle result among the futures where the company survives, and the home counts are for the whole state.' + (sim.some(r => !r.reached) ? ' A road that fails in every future shows its figures from the year it failed.' : '') + ' No road wins on every count.</p>';
         }
-        out += `<p class="sub">Endings found: ${nFound} of 7</p><div class="gallery">` + Object.keys(END).map(k =>
+        out += `<h3 class="sub">Endings found: ${nFound} of 7</h3><div class="gallery">` + Object.keys(END).map(k =>
           `<div class="gcard${found[k] ? ' found' : ''}${k === key ? ' me' : ''}"><b>${found[k] ? END[k].name : 'Not found yet'}</b><span>${found[k] ? (k === key ? 'This run' : 'Found') : END[k].hint}</span></div>`).join('') + '</div>';
       }
       if (!S.road) out += '<p class="hint">This game ended before the crossroads, where the six roads split. Change your backup and the company can survive 2025.</p>';
@@ -889,6 +889,8 @@
     }).join('');
     const now = $('.dot.now', el);
     if (now) el.scrollLeft = now.parentNode.offsetLeft - (el.clientWidth - now.parentNode.offsetWidth) / 2;
+    /* when the steps do not fit, the strip scrolls sideways, so the keyboard must be able to reach it */
+    if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute('tabindex');
   }
 
   let hudLast = null, hudDelta = {};
@@ -1208,6 +1210,9 @@
       if (v === 'leave') S.forcedAt = V.g.t;
       if (v === 'emerg') S.emerg = V.g.t;
       render();
+      /* the answers sit far down the step and the button that plays the next year sits near its top: bring that button back into view */
+      const go = $('#stage [data-act="roll"]');
+      if (go) go.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
     },
     tab(v) {
       S.endTab = v; render();
@@ -1275,7 +1280,8 @@
     if (k === 'drop' || k === 'markup') { S.planDone = false; render(); }
   });
   /* Enter in the name box moves on to the first choice, so the keyboard keeps its place */
-  $('#stage').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.in === 'name') { const first = $('#stage .choice'); if (first) first.focus(); else e.target.blur(); } });
+  $('#stage').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.in === 'name') { e.preventDefault(); const first = $('#stage .choice'); if (first) first.focus(); else e.target.blur(); } });
+  $('#tracker').addEventListener('focusin', e => { if (e.target !== e.currentTarget) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });   /* a step reached by Tab is shown whole */
   const setHudH = () => document.documentElement.style.setProperty('--hud-h', Math.ceil($('#hud').getBoundingClientRect().height) + 'px');
   const mapResized = () => { const w = $('#map').getBoundingClientRect().width; if (V.g && w && Math.abs(w - mapW) > 1) renderMap(); };   // labels are sized for the width, so redraw when it changes
   if (window.ResizeObserver) { new ResizeObserver(drawChart).observe($('#chart')); new ResizeObserver(mapResized).observe($('#map')); new ResizeObserver(setHudH).observe($('#hud')); }

@@ -30,7 +30,10 @@ const SCENARIOS = [
   { tag: 'desk-broke', engine: 'chromium', ctx: calm(DESK), shots: true, rate: 0, open: 1, harden: 0, reins: '0', claims: 'stall', recoup: '0', road: 'stay' },
   { tag: 'phone-dark-deal', engine: 'chromium', ctx: calm(Object.assign({ colorScheme: 'dark' }, PHONE)), shots: true, rate: 6.9, open: 1, harden: 1, reins: '0.5', claims: 'fast', recoup: '0.5', road: 'deal' },
   { tag: 'phone-retreat', engine: 'webkit', ctx: calm(PHONE), shots: true, rate: 6.9, open: 0, harden: 1, reins: '0.8', claims: 'fast', recoup: '0.5', road: 'retreat' },
-  { tag: 'safari-stay', engine: 'webkit', ctx: calm(DESK), shots: true, rate: 6.9, open: 1, harden: 1, reins: '0.5', claims: 'fast', recoup: '0.5', road: 'stay' }
+  { tag: 'safari-stay', engine: 'webkit', ctx: calm(DESK), shots: true, rate: 6.9, open: 1, harden: 1, reins: '0.5', claims: 'fast', recoup: '0.5', road: 'stay' },
+  // the next two reach the cushion warning where its answers start below the fold: a phone, and a short laptop window
+  { tag: 'phone-stay', engine: 'webkit', ctx: calm(PHONE), shots: true, rate: 6.9, open: 1, harden: 1, reins: '0.5', claims: 'fast', recoup: '0.5', road: 'stay' },
+  { tag: 'laptop-stay', engine: 'chromium', ctx: { viewport: { width: 1366, height: 657 } }, shots: true, rate: 6.9, open: 1, harden: 1, reins: '0.5', claims: 'fast', recoup: '0.5', road: 'stay' }
 ];
 
 async function run(browser, sc) {
@@ -79,6 +82,10 @@ async function run(browser, sc) {
     await look(); await shot('01-license');
 
     // 1 license
+    // Enter in the name box moves on without choosing for the player
+    await page.locator('#coName').focus();
+    await page.keyboard.press('Enter');
+    if (await page.evaluate(() => !!window.__wpf.state().licenseTry)) note('Enter in the name box picked a licence');
     if (sc.surplusFirst) { await page.click('[data-act="license"][data-v="surplus"]'); await look(); }
     await page.click('[data-act="license"][data-v="admitted"]');
     if (sc.cite) {
@@ -93,6 +100,7 @@ async function run(browser, sc) {
     await next();
     // 3 price
     if (sc.rate === 0 || sc.rate === 6.9) await page.click('[data-act="preset"][data-v="' + sc.rate + '"]'); else await slide('rate', sc.rate);
+    if (sc.rate === 6.9 && (await page.getAttribute('[data-act="preset"][data-v="6.9"]', 'aria-pressed')) !== 'true') note('the 6.9% quick pick does not say it is picked');
     await page.click('[data-act="file"]'); await look(); await shot('03-price'); await next();
     // 4 customers
     await page.click('[data-act="open"][data-v="' + sc.open + '"]'); await page.click('[data-act="harden"][data-v="' + sc.harden + '"]'); await look(); await next();
@@ -131,6 +139,14 @@ async function run(browser, sc) {
             out.warned = pick;
             await look(); await shot('11-warning');
             await page.click('[data-act="warn"][data-v="' + pick + '"]');
+            await page.waitForTimeout(900);   // the page brings the next-year button back into view
+            const seen = await page.evaluate(() => {
+              const b = document.querySelector('#stage [data-act="roll"]');
+              if (!b) return 'missing';
+              const r = b.getBoundingClientRect(), hud = document.getElementById('hud').getBoundingClientRect().bottom;
+              return r.top >= hud && r.bottom <= window.innerHeight ? 'ok' : 'hidden at ' + Math.round(r.top) + ' to ' + Math.round(r.bottom) + ' (meters end at ' + Math.round(hud) + ', window is ' + window.innerHeight + ' tall)';
+            });
+            if (seen !== 'ok') note('after the cushion warning the next-year button is ' + seen);
             continue;
           }
           const before = await page.evaluate(() => window.__wpf.state().fut);
@@ -147,6 +163,7 @@ async function run(browser, sc) {
     if (out.step !== 12) note('the game ended on step ' + out.step + ', not on step 12');
     out.title = await page.locator('#stage h2').innerText();
     out.ending = await page.evaluate(() => window.__wpf.state().end);
+    if ((await page.locator('#stage h3.sub').count()) < 1) note('the reckoning has no section headings');
     await look(); await shot('12-verdict');
     await page.click('[data-act="tab"][data-v="paid"]'); await look(); await shot('12-paid');
     await page.click('[data-act="tab"][data-v="roads"]'); await look(); await shot('12-roads');
